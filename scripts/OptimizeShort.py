@@ -1,4 +1,3 @@
-import random
 import time
 
 from web_commands.commands import Functions
@@ -10,6 +9,7 @@ from selenium.common.exceptions import (
     TimeoutException,
 )
 from selenium.webdriver.support.ui import WebDriverWait
+import secrets
 
 
 class ShortScript(Functions):
@@ -46,15 +46,13 @@ class ShortScript(Functions):
 
                     # Creating random values every loop
                     stoploss_value = round(
-                        random.uniform(
-                            float(self.minShortStoplossValue.text()),
+                        secrets.SystemRandom().uniform(float(self.minShortStoplossValue.text()),
                             float(self.maxShortStoplossValue.text()),
                         ),
                         int(self.decimalPlaceValue.text()),
                     )
                     takeprofit_value = round(
-                        random.uniform(
-                            float(self.minShortTakeprofitValue.text()),
+                        secrets.SystemRandom().uniform(float(self.minShortTakeprofitValue.text()),
                             float(self.maxShortTakeprofitValue.text()),
                         ),
                         int(self.decimalPlaceValue.text()),
