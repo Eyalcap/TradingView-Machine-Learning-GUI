@@ -4,15 +4,15 @@
     This will help you find the best strategies that you can recreate to be optimized in python.
     Please wait a few minutes for script to scrape all webpages.
 """
-import requests
 from bs4 import BeautifulSoup
 import time
+from security import safe_requests
 
 def fetch_strategies(page_url):
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.82 Safari/537.36'
     }
-    response = requests.get(page_url, headers=headers)
+    response = safe_requests.get(page_url, headers=headers)
 
     if response.status_code != 200:
         return [], None
