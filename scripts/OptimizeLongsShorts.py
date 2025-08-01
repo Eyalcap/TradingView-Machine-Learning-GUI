@@ -1,4 +1,3 @@
-import random
 import time
 
 from web_commands.commands import Functions
@@ -10,6 +9,7 @@ from selenium.common.exceptions import (
     TimeoutException,
 )
 from selenium.webdriver.support.ui import WebDriverWait
+import secrets
 
 
 class LongShortScript(Functions):
@@ -137,29 +137,25 @@ class LongShortScript(Functions):
     def generate_random_values(self):
         """Generate random values for stop loss and take profit."""
         long_stoploss_value = round(
-            random.uniform(
-                float(self.minLongStoplossValue.text()),
+            secrets.SystemRandom().uniform(float(self.minLongStoplossValue.text()),
                 float(self.maxLongStoplossValue.text()),
             ),
             int(self.decimalPlaceValue.text()),
         )
         long_takeprofit_value = round(
-            random.uniform(
-                float(self.minLongTakeprofitValue.text()),
+            secrets.SystemRandom().uniform(float(self.minLongTakeprofitValue.text()),
                 float(self.maxLongTakeprofitValue.text()),
             ),
             int(self.decimalPlaceValue.text()),
         )
         short_stoploss_value = round(
-            random.uniform(
-                float(self.minShortStoplossValue.text()),
+            secrets.SystemRandom().uniform(float(self.minShortStoplossValue.text()),
                 float(self.maxShortStoplossValue.text()),
             ),
             int(self.decimalPlaceValue.text()),
         )
         short_takeprofit_value = round(
-            random.uniform(
-                float(self.minShortTakeprofitValue.text()),
+            secrets.SystemRandom().uniform(float(self.minShortTakeprofitValue.text()),
                 float(self.maxShortTakeprofitValue.text()),
             ),
             int(self.decimalPlaceValue.text()),

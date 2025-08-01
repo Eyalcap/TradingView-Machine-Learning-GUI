@@ -1,5 +1,4 @@
 import time
-import random
 from web_commands.commands import Functions
 from web_commands.profit import profits
 from TradeViewGUI import Main
@@ -9,6 +8,7 @@ from selenium.common.exceptions import (
     TimeoutException,
 )
 from selenium.webdriver.support.ui import WebDriverWait
+import secrets
 
 
 class LongScript(Functions):
@@ -44,15 +44,13 @@ class LongScript(Functions):
 
                     # Create random stoploss and takeprofit values every loop.
                     stoploss_value = round(
-                        random.uniform(
-                            float(self.minLongStoplossValue.text()),
+                        secrets.SystemRandom().uniform(float(self.minLongStoplossValue.text()),
                             float(self.maxLongStoplossValue.text()),
                         ),
                         int(self.decimalPlaceValue.text()),
                     )
                     takeprofit_value = round(
-                        random.uniform(
-                            float(self.minLongTakeprofitValue.text()),
+                        secrets.SystemRandom().uniform(float(self.minLongTakeprofitValue.text()),
                             float(self.maxLongTakeprofitValue.text()),
                         ),
                         int(self.decimalPlaceValue.text()),
